@@ -24,6 +24,30 @@
           "value": "极大链上最大的同色类本身就是单色子格，其基数至少达到所给下界。问题询问，在允许子格含有不可比较的成员时，这个下界是否仍在每个维数都能取到等号。"
         }
       },
+      "review": {
+        "boundary_cases": "The added n = 0 convention gives one available subset and f(0) = 1, making equality automatic there. Allowing empty families would likewise leave each maximum unchanged.",
+        "correspondence": {
+          "conclusion": "For every natural n the two extrema defining f give the value (n + 2) / 2 in ℕ, which is the stated ceiling.",
+          "correspondence": "Relabel Fin n by [n] and Bool by the two paper colour labels. Finite family enumeration, validity predicates and natural extrema preserve the source definition. A monochromatic singleton makes the zero score for invalid families harmless.",
+          "definitions": "Section 1, p. 1 takes a minimum over all two-colourings of the maximum size of a monochromatic sublattice, with sublattices closed under union and intersection.",
+          "hypotheses": "The dimension is a natural number. Each colouring is a map on all subsets of [n] and constant maps are included.",
+          "reviewer": "site-review-yEnVH4-AYK8xSFxLxUC6w7uB6xBiBbt2jV0NH8YwvUg",
+          "scope": "This is precisely the universal equality in Question 9.3's second part. Equation (1.1) gives its lower-bound direction. The separate O(n) question is stated immediately before it.",
+          "source_statement": "The second sentence of Question 9.3, §9, p. 25 asks whether f(n) equals the ceiling of (n + 1) / 2 for every n."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Finset.Lattice.Fold, Mathlib.Data.Fintype.Pi and Mathlib.Data.Fintype.Powerset for the finite extrema, colourings and families. The separate candidate solution imports the pinned TrureTuring theorem.",
+        "domains": "Fin n indexes the ground set, finsets encode subsets and families, Bool indexes the two colours, and f(n) is a natural cardinality.",
+        "evidence": {
+          "audit_sha256": "6d0ff9f2762966598e7d0fc2e9a21bfaeb4eb7cc9ef3f1d6c1375e012a6a614a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24c6f718b0893e12e4b58c68b067e89ecc75a9769055edd722413b15de06cc01"
+        },
+        "nonvacuity": "Every dimension has constant colourings and every colouring has a monochromatic singleton. Both finite extrema therefore achieve genuine values.",
+        "preparer": "site-publication-05af68500bbb1efd6feca7323f89e255d107c181",
+        "reviewer": "site-review-yEnVH4-AYK8xSFxLxUC6w7uB6xBiBbt2jV0NH8YwvUg",
+        "source_sha256": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01",
+        "target_digest": "9ccaa44d70b80b5b5fe25ada84ebd4bcf3ca6d39ebd009d2d79ee11403cde57e"
+      },
       "source": {
         "authors": [
           "Deep Bhattacharjee",
@@ -36,7 +60,7 @@
         "revision": "05af68500bbb1efd6feca7323f89e255d107c181",
         "sha256": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ccaa44d70b80b5b5fe25ada84ebd4bcf3ca6d39ebd009d2d79ee11403cde57e"
     }
   }
