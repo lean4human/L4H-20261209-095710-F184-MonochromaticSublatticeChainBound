@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 is empty, so Finset (Fin 0) has one element. There are two colourings in this dimension, one for each value on the empty subset.",
+      "clause": "ground-set-and-colourings",
+      "conclusion": "The functions enumerated by univ are exactly the two-colourings of the paper's Boolean lattice under the fixed relabelling.",
+      "definitions": "The correspondence i ↦ i.val + 1 identifies Fin n with [n]. Finset (Fin n) represents each subset exactly once, and Bool represents the two colour labels.",
+      "dependencies": "Mathlib.Data.Fintype.Pi and Mathlib.Data.Fintype.Powerset provide enumeration of these finite function and subset types.",
+      "hypotheses": "Section 1 defines a colouring as a map, so neither the manuscript nor the Lean space requires both labels to occur.",
+      "nonvacuity": "The two constant functions are defined in every dimension and establish that the set passed to inf' is nonempty.",
+      "quantifiers": "For each natural dimension n, the outer univ contains every function from Finset (Fin n) to Bool.",
+      "scope_and_credit": "The ground set and colouring convention come from Bhattacharjee, Mandal, and Bhattacharya, arXiv:2610.02833v1, §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If pairwise closure is interpreted to allow the empty family, its size is zero and the maximum is unchanged because each singleton is admissible.",
+      "clause": "sublattice-closure",
+      "conclusion": "For each pair of members both its union and its intersection must be in L, as required by the definition on p. 1.",
+      "definitions": "The finite family is a finset of subsets. Union and intersection of these subsets are the join and meet in the Boolean lattice.",
+      "dependencies": "The two operations are finset union and intersection on Fin n. The cardinality later used by f counts the distinct members of L.",
+      "hypotheses": "Membership of A and B in L triggers both closure conditions. L.Nonempty records the manuscript's nonempty convention.",
+      "nonvacuity": "For any subset A, the family {A} is nonempty, its only required union and intersection both equal A, and it is monochromatic under every colouring.",
+      "quantifiers": "For each family L at dimension n, the closure condition applies to every ordered pair of members A and B.",
+      "scope_and_credit": "Section 1, p. 1 distinguishes sublattices from union-closed families by requiring intersection as well as union. The frozen hypothesis covers arbitrary sublattices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has χ A as a witness. A constant colouring makes the entire powerset a monochromatic sublattice of size 2^n.",
+      "clause": "monochromatic-families",
+      "conclusion": "Having one common Boolean value is equivalent to constancy of χ on a nonempty family, and either colour may witness it.",
+      "definitions": "The common value b is the colour of the family. The quantified χ is the map on subsets defined in §1 of the paper.",
+      "dependencies": "This condition uses only equality in Bool and finset membership. The classical decision procedure in f is used to select the score.",
+      "hypotheses": "A candidate counted by f must satisfy both this constant-colour condition and the separate nonempty sublattice condition.",
+      "nonvacuity": "Every colouring admits the family containing only the empty subset, with b chosen to be the colour of that subset.",
+      "quantifiers": "For a fixed colouring and a fixed family, one Boolean b must work for every member A of that family.",
+      "scope_and_credit": "Constancy is the paper's §1 definition. A single colour common to the family preserves the full scope of the paper's minimax.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero, the single valid family is {∅} and scores one under either colouring. An empty family contributes zero.",
+      "clause": "maximum-for-each-colouring",
+      "conclusion": "The finite sup in ℕ is the maximum of the scores, and a valid singleton scores one, so the maximum is attained by a valid family.",
+      "definitions": "A family contributes its cardinality exactly when it is a sublattice and monochromatic. Its score is zero otherwise.",
+      "dependencies": "Mathlib.Data.Finset.Lattice.Fold supplies the finite supremum. The finite powerset instances enumerate the candidates and L.card supplies their scores.",
+      "hypotheses": "Both predicates must hold for the family to contribute L.card. The inner calculation does not require a particular colour or restrict the shape of the family.",
+      "nonvacuity": "The finite universe includes at least the singleton family {∅}. Consequently the inner supremum is positive for every colouring.",
+      "quantifiers": "After a colouring χ is fixed, the inner univ ranges over every family of subsets of the dimension-n ground set.",
+      "scope_and_credit": "The inner maximum is the one used to define f on p. 1. The paper's chain in (1.1) provides a lower bound for this maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 both colourings have maximum one and hence f(0) = 1. For every n the admissible values of the outer minimum are at least one.",
+      "clause": "minimum-over-colourings",
+      "conclusion": "The nesting yields the least achievable largest monochromatic sublattice size, which is the paper's f(n). The minimum is attained.",
+      "definitions": "Finset.inf' on the nonempty finite set of colourings takes the least natural value among their inner maxima.",
+      "dependencies": "The construction uses the natural order with finite infimum and supremum from Mathlib. Both extrema range over explicit finite universes.",
+      "hypotheses": "The constant colourings ensure nonemptiness of the set passed to inf'. The choice of admissible family is relative to the current χ.",
+      "nonvacuity": "A colouring exists in every dimension, and every one of its maxima is supported by the existence of a monochromatic singleton.",
+      "quantifiers": "For each n the outer minimum ranges over all χ, with a separate inner maximum first taken for each such χ.",
+      "scope_and_credit": "The definition is the f(n) on p. 1 of the fixed paper. It requires meet and join closure, while the paper's separate F(n) uses union closure alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript explicitly includes n = 0. Its equality is automatic since f(0) = 1 = (0 + 2) / 2, so the positive-dimension convention gives an equivalent question.",
+      "clause": "universal-chain-equality",
+      "conclusion": "The target fixes the proposed universal equality in the affirmative direction. Its negation follows from one dimension where the equality fails.",
+      "definitions": "For n = 2k the natural quotient (n + 2) / 2 equals k + 1, and for n = 2k + 1 it also equals k + 1. These are exactly the stated ceiling values.",
+      "dependencies": "The equality uses natural division and the minimax defined in the frozen file. The TrureTuring disproof is a separate import in Solution.lean.",
+      "hypotheses": "The only parameter is the natural dimension n. The definitions of f, sublattice and monochromatic family supply all other conditions.",
+      "nonvacuity": "At every n the bound in (1.1) follows from a monochromatic subchain of a maximal chain. Universal equality asks whether this bound is attained at every dimension.",
+      "quantifiers": "The proposition asserts one equality for each natural n, with the minimax evaluation internal to f n.",
+      "scope_and_credit": "The three paper authors pose the equality in the second sentence of Question 9.3, p. 25. The O(n) question is separate. TrureTuring's pinned result refutes the equality with f(11) ≥ 7 against the proposed value 6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24c6f718b0893e12e4b58c68b067e89ecc75a9769055edd722413b15de06cc01",
+  "repository": "lean4human/L4H-20261209-095710-F184-MonochromaticSublatticeChainBound",
+  "reviewer_operation": "site-review-yEnVH4-AYK8xSFxLxUC6w7uB6xBiBbt2jV0NH8YwvUg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper's §1, p. 1 defines the two-colouring, common-colour condition, join-and-meet sublattice and f(n) as a minimum of maxima. The frozen README states each ingredient and §9 Question 9.3's second sentence, p. 25. Relabelling the elements and colours preserves all quantities. The nonempty restriction and zero scores for excluded families leave each maximum unchanged because any colouring has a monochromatic singleton. The natural quotient gives the stated ceiling in both parity cases. Dimension zero contributes an automatic equality. The original authors only establish the chain lower bound and the upper bounds of Theorem 1.4 as far as this equality is concerned. The universal equality is the submitted proposition and TrureTuring's disproof is separately credited.",
+  "source_digest": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01",
+  "target_id": "proposition"
+}
