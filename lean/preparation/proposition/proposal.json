@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $[n]=\\{1,\\ldots,n\\}$ for $n\\in\\mathbb N$, with $[0]=\\varnothing$.",
+      "id": "ground-set-and-colourings",
+      "lean_fragment": "(univ : Finset (Finset (Fin n) → Bool)).inf' univ_nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sublattice is a nonempty family $\\mathcal L$ closed under $A\\cup B$ and $A\\cap B$ for all $A,B\\in\\mathcal L$.",
+      "id": "sublattice-closure",
+      "lean_fragment": "L.Nonempty ∧ ∀ A ∈ L, ∀ B ∈ L, A ∪ B ∈ L ∧ A ∩ B ∈ L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The colouring is constant on a monochromatic family. Constant colourings of the whole power set are allowed.",
+      "id": "monochromatic-families",
+      "lean_fragment": "∃ b, ∀ A ∈ L, χ A = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each two-colouring $\\chi$ of the power set $2^{[n]}$, take the maximum cardinality of a $\\chi$-monochromatic sublattice.",
+      "id": "maximum-for-each-colouring",
+      "lean_fragment": "(univ : Finset (Finset (Finset (Fin n)))).sup\n      (fun L => if SublatticeChainBound.IsSublattice L ∧\n        SublatticeChainBound.Monochromatic χ L then L.card else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f(n)$ be the minimum of these maxima over all two-colourings:",
+      "id": "minimum-over-colourings",
+      "lean_fragment": "(univ : Finset (Finset (Fin n) → Bool)).inf' univ_nonempty\n    (fun χ => (univ : Finset (Finset (Finset (Fin n)))).sup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "“Is f(n) = ⌈(n + 1)/2⌉ for every n?”",
+      "id": "universal-chain-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, SublatticeChainBound.f n = (n + 2) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05af68500bbb1efd6feca7323f89e255d107c181",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the second part of Question 9.3 and asks whether the exact minimum of the maximum monochromatic sublattice size equals the chain bound in every dimension.",
+      "credit": "Deep Bhattacharjee, Priyabrata Mandal, and Ushashi Bhattacharya ask the equality in arXiv:2610.02833v1, §9, p. 25. The later Lean disproof is TrureTuring's SublatticeChainBound.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "A largest colour class on a maximal chain is a monochromatic sublattice, giving the lower bound in equation (1.1). Theorem 1.4 gives upper bounds of order n(log n)².",
+      "statement": "For each two-colouring $\\chi$ of the power set $2^{[n]}$, take the maximum cardinality of a $\\chi$-monochromatic sublattice. Let $f(n)$ be the minimum of these maxima over all two-colourings:\n$$\nf(n)=\\min_{\\chi:2^{[n]}\\to\\{0,1\\}}\\ \\max\\bigl\\{|\\mathcal L|:\\mathcal L\\subseteq 2^{[n]}\\text{ is a }\\chi\\text{-monochromatic sublattice}\\bigr\\}.\n$$\nIs $f(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil$ for every $n$?",
+      "title": "The chain bound for monochromatic sublattices (Bhattacharjee–Mandal–Bhattacharya, Question 9.3, second part)"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画问题 9.3 第二问，询问所有二染色下最大单色子格基数的最小值是否在每个维数都等于链下界。",
+      "credit": "Deep Bhattacharjee、Priyabrata Mandal 和 Ushashi Bhattacharya 在 arXiv:2610.02833v1 第 9 节第 25 页提出等式。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 SublatticeChainBound.result 中给出 Lean 否证。",
+      "motivation": "极大链上最大的同色类是单色子格，给出式 (1.1) 的下界。原文定理 1.4 给出数量级为 n(log n)² 的上界。",
+      "statement": "对幂集 $2^{[n]}$ 的每一种二染色 $\\chi$，取其中单色子格的最大基数。令 $f(n)$ 为这些最大值在所有二染色中的最小值，即\n$$\nf(n)=\\min_{\\chi:2^{[n]}\\to\\{0,1\\}}\\ \\max\\bigl\\{|\\mathcal L|:\\mathcal L\\subseteq 2^{[n]}\\text{ 是 }\\chi\\text{ 的单色子格}\\bigr\\}.\n$$\n是否对每个 $n$ 都有 $f(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil$？",
+      "title": "单色子格的链下界能否总取等（Bhattacharjee–Mandal–Bhattacharya 问题 9.3 第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095710-F184-MonochromaticSublatticeChainBound",
+  "review_scope": {
+    "boundary_cases": "The added n = 0 convention gives one available subset and f(0) = 1, making equality automatic there. Allowing empty families would likewise leave each maximum unchanged.",
+    "correspondence": {
+      "conclusion": "For every natural n the two extrema defining f give the value (n + 2) / 2 in ℕ, which is the stated ceiling.",
+      "correspondence": "Relabel Fin n by [n] and Bool by the two paper colour labels. Finite family enumeration, validity predicates and natural extrema preserve the source definition. A monochromatic singleton makes the zero score for invalid families harmless.",
+      "definitions": "Section 1, p. 1 takes a minimum over all two-colourings of the maximum size of a monochromatic sublattice, with sublattices closed under union and intersection.",
+      "hypotheses": "The dimension is a natural number. Each colouring is a map on all subsets of [n] and constant maps are included.",
+      "reviewer": "site-review-yEnVH4-AYK8xSFxLxUC6w7uB6xBiBbt2jV0NH8YwvUg",
+      "scope": "This is precisely the universal equality in Question 9.3's second part. Equation (1.1) gives its lower-bound direction. The separate O(n) question is stated immediately before it.",
+      "source_statement": "The second sentence of Question 9.3, §9, p. 25 asks whether f(n) equals the ceiling of (n + 1) / 2 for every n."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Finset.Lattice.Fold, Mathlib.Data.Fintype.Pi and Mathlib.Data.Fintype.Powerset for the finite extrema, colourings and families. The separate candidate solution imports the pinned TrureTuring theorem.",
+    "domains": "Fin n indexes the ground set, finsets encode subsets and families, Bool indexes the two colours, and f(n) is a natural cardinality.",
+    "nonvacuity": "Every dimension has constant colourings and every colouring has a monochromatic singleton. Both finite extrema therefore achieve genuine values.",
+    "preparer": "site-publication-05af68500bbb1efd6feca7323f89e255d107c181",
+    "reviewer": "site-review-yEnVH4-AYK8xSFxLxUC6w7uB6xBiBbt2jV0NH8YwvUg",
+    "source_sha256": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01",
+    "target_digest": "9ccaa44d70b80b5b5fe25ada84ebd4bcf3ca6d39ebd009d2d79ee11403cde57e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Deep Bhattacharjee",
+      "Priyabrata Mandal",
+      "Ushashi Bhattacharya"
+    ],
+    "locator": "§9, p. 25, Question 9.3, second question: “Is f(n) = ⌈(n + 1)/2⌉ for every n?” 第 9 节，第 25 页，问题 9.3 第二问：“Is f(n) = ⌈(n + 1)/2⌉ for every n?”",
+    "path": "README.md",
+    "prior_credit": "Bhattacharjee, Mandal, and Bhattacharya give the chain lower bound in equation (1.1), an upper bound of order n(log n)² in Theorem 1.4, and pose the equality in Question 9.3. The cited TrureTuring declaration refutes the equality at n = 11 via the bound f(11) ≥ 7.",
+    "revision": "05af68500bbb1efd6feca7323f89e255d107c181",
+    "sha256": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01"
+  },
+  "source_digest": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01",
+  "sources": {
+    "README.md": {
+      "sha256": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Powerset\n\nopen Finset\n\n/-- A sublattice of the Boolean lattice is a nonempty family closed under union and intersection. -/\ndef SublatticeChainBound.IsSublattice {n : ℕ} (L : Finset (Finset (Fin n))) : Prop :=\n  L.Nonempty ∧ ∀ A ∈ L, ∀ B ∈ L, A ∪ B ∈ L ∧ A ∩ B ∈ L\n\n/-- All elements in the family receive the same colour. -/\ndef SublatticeChainBound.Monochromatic {n : ℕ} (χ : Finset (Fin n) → Bool)\n    (L : Finset (Finset (Fin n))) : Prop :=\n  ∃ b, ∀ A ∈ L, χ A = b\n\n/-- Minimize the maximum size of a monochromatic sublattice over all two-colourings. -/\nnoncomputable def SublatticeChainBound.f (n : ℕ) : ℕ := by\n  classical\n  exact (univ : Finset (Finset (Fin n) → Bool)).inf' univ_nonempty\n    (fun χ => (univ : Finset (Finset (Finset (Fin n)))).sup\n      (fun L => if SublatticeChainBound.IsSublattice L ∧\n        SublatticeChainBound.Monochromatic χ L then L.card else 0))\n\n/-- Question 9.3, second part. Natural division gives the value of the ceiling. -/\ndef wishpool_target_prop : Prop := ∀ n : ℕ, SublatticeChainBound.f n = (n + 2) / 2\n",
+    "state": "preparing",
+    "target_digest": "9ccaa44d70b80b5b5fe25ada84ebd4bcf3ca6d39ebd009d2d79ee11403cde57e"
+  },
+  "target_id": "proposition"
+}
