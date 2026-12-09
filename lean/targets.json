@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095710-F184-MonochromaticSublatticeChainBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each two-colouring $\\chi$ of the power set $2^{[n]}$, take the maximum cardinality of a $\\chi$-monochromatic sublattice. Let $f(n)$ be the minimum of these maxima over all two-colourings:\n$$\nf(n)=\\min_{\\chi:2^{[n]}\\to\\{0,1\\}}\\ \\max\\bigl\\{|\\mathcal L|:\\mathcal L\\subseteq 2^{[n]}\\text{ is a }\\chi\\text{-monochromatic sublattice}\\bigr\\}.\n$$\nIs $f(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil$ for every $n$?",
+          "title": "The chain bound for monochromatic sublattices (Bhattacharjee–Mandal–Bhattacharya, Question 9.3, second part)",
+          "value": "A largest colour class in a maximal chain is itself a monochromatic sublattice with at least the proposed size. The question asks whether this guarantee is sharp in every dimension when sublattices can also have incomparable members."
+        },
+        "zh": {
+          "statement": "对幂集 $2^{[n]}$ 的每一种二染色 $\\chi$，取其中单色子格的最大基数。令 $f(n)$ 为这些最大值在所有二染色中的最小值，即\n$$\nf(n)=\\min_{\\chi:2^{[n]}\\to\\{0,1\\}}\\ \\max\\bigl\\{|\\mathcal L|:\\mathcal L\\subseteq 2^{[n]}\\text{ 是 }\\chi\\text{ 的单色子格}\\bigr\\}.\n$$\n是否对每个 $n$ 都有 $f(n)=\\left\\lceil\\frac{n+1}{2}\\right\\rceil$？",
+          "title": "单色子格的链下界能否总取等（Bhattacharjee–Mandal–Bhattacharya 问题 9.3 第二问）",
+          "value": "极大链上最大的同色类本身就是单色子格，其基数至少达到所给下界。问题询问，在允许子格含有不可比较的成员时，这个下界是否仍在每个维数都能取到等号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Deep Bhattacharjee",
+          "Priyabrata Mandal",
+          "Ushashi Bhattacharya"
+        ],
+        "locator": "§9, p. 25, Question 9.3, second question: “Is f(n) = ⌈(n + 1)/2⌉ for every n?” 第 9 节，第 25 页，问题 9.3 第二问：“Is f(n) = ⌈(n + 1)/2⌉ for every n?”",
+        "path": "README.md",
+        "prior_credit": "Bhattacharjee, Mandal, and Bhattacharya give the chain lower bound in equation (1.1), an upper bound of order n(log n)² in Theorem 1.4, and pose the equality in Question 9.3. The cited TrureTuring declaration refutes the equality at n = 11 via the bound f(11) ≥ 7.",
+        "revision": "05af68500bbb1efd6feca7323f89e255d107c181",
+        "sha256": "12790d58aa90772fe8f8a479fcbc3c14673793548c9a62247c4487cdd6f72c01"
+      },
+      "state": "preparing",
+      "target_digest": "9ccaa44d70b80b5b5fe25ada84ebd4bcf3ca6d39ebd009d2d79ee11403cde57e"
+    }
+  }
 }
